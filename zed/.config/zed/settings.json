@@ -1,0 +1,456 @@
+// Zed settings
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// inspo
+// https://gist.github.com/oca159/596dc2030c8593045e97a8d8509ff996
+{
+  // "code_actions_on_format": {
+  //   "source.fixAll.biome": true,
+  //   "source.organizeImports.biome": true
+  // },
+  "language_models": {
+    "opencode": {
+      "show_go_models": true,
+      "show_zen_models": false
+    }
+  },
+  "cli_default_open_behavior": "new_window",
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "hover_popover_delay": 200,
+  "hover_popover_enabled": true,
+  "git_panel": {
+    "dock": "left",
+    "tree_view": true,
+  },
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": false,
+    },
+    "path_style": "file_path_first",
+  },
+  "centered_layout": {
+    "right_padding": 0.05,
+    "left_padding": 0.05,
+  },
+  "edit_predictions": {
+    "mode": "subtle",
+  },
+  "which_key": { "enabled": true },
+  "gutter": {
+    "runnables": true,
+    "breakpoints": true,
+    "bookmarks": false,
+    "folds": false,
+    "min_line_number_digits": 3
+  },
+  "zoomed_padding": true,
+  "colorize_brackets": true,
+  "inlay_hints": {
+    "show_parameter_hints": false,
+    "show_background": false,
+  },
+  "auto_signature_help": false,
+  "show_signature_help_after_edits": false,
+  "scroll_sensitivity": 1.8,
+  "ui_font_size": 18.0,
+  "title_bar": {
+    "show_branch_status_icon": true,
+    "show_menus": false,
+    "show_sign_in": true,
+    "show_user_picture": false,
+    "show_project_items": true,
+  },
+  "status_bar": {
+    "cursor_position_button": false,
+    "active_language_button": true,
+  },
+  "search": {
+    "button": false,
+  },
+  "file_finder": {
+    "modal_max_width": "small",
+  },
+  "buffer_line_height": {
+    "custom": 1.5,
+  },
+  "ui_font_weight": 400.0,
+  "ui_font_family": ".ZedSans",
+  "code_actions_on_format": {
+    "source.organizeImports.biome": true,
+    "source.fixAll.biome": true,
+  },
+  "context_servers": {
+    "knip": {
+      "enabled": true,
+      "remote": false,
+      "command": "npx",
+      "args": ["-y", "@knip/mcp"],
+    },
+  },
+  "remove_trailing_whitespace_on_save": true,
+  "ensure_final_newline_on_save": false,
+
+  "tab_size": 2,
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "light",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Latte"
+  },
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "Marble"
+  },
+  "theme_overrides": {
+    "One Dark": {
+      "border": "#2C323861",
+      "border.variant": "#5E4A4A00",
+      "elevated_surface.background": "#151826FF",
+      "surface.background": "#151826FF",
+      "background": "#151826FF",
+      "status_bar.background": "#151826FF",
+      "title_bar.background": "#151826FF",
+      "toolbar.background": "#131724FF",
+      "tab_bar.background": "#151826FF",
+      "tab.inactive_background": "#151826FF",
+      "tab.active_background": "#131724FF",
+      "panel.background": "#151826FF",
+      "editor.background": "#131724FF",
+      "editor.gutter.background": "#131724FF",
+      "editor.subheader.background": "#151826FF",
+      "editor.highlighted_line.background": "#151826FF",
+      "terminal.background": "#0F111CFF",
+      "panel.overlay_background": "#151826FF",
+      "panel.overlay_hover": "#151826FF",
+    },
+  },
+  "buffer_font_size": 18.0,
+  "buffer_font_family": "Berkeley Mono",
+  "format_on_save": "on",
+  "hide_mouse": "on_typing_and_action",
+  "cursor_blink": false,
+  "relative_line_numbers": "enabled",
+  "toolbar": {
+    "code_actions": false,
+    "breadcrumbs": true,
+    "quick_actions": false,
+    "selections_menu": false,
+  },
+  "project_panel": {
+    "diagnostic_badges": true,
+    "hide_hidden": false,
+    "dock": "right",
+    "default_width": 260.0,
+    "hide_root": true,
+  },
+  "preview_tabs": {
+    "enable_preview_multibuffer_from_code_navigation": false,
+    "enabled": true,
+    "enable_keep_preview_on_code_navigation": true,
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "favorite_config_option_values": {
+        "model": [
+          "sonnet[1m]"
+        ]
+      },
+      "type": "registry",
+    },
+  },
+  "agent": {
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+      "network_hosts": [
+        "developer.mozilla.org",
+        "satteri.bruits.org",
+        "api.github.com",
+        "raw.githubusercontent.com",
+        "varde.variant.dev",
+        "hono.dev"
+      ]
+    },
+    "tool_permissions": {
+      "tools": {
+        "write_file": {
+          "always_allow": [
+            {
+              "pattern": "^docs/"
+            }
+          ]
+        },
+        "move_path": {
+          "default": "allow",
+        },
+        "create_directory": {
+          "default": "allow",
+        },
+        "fetch": {
+          "always_allow": [
+            {
+              "pattern": "^https?://pagefind\\.app"
+            },
+            {
+              "pattern": "^https?://developer\\.mozilla\\.org"
+            },
+            {
+              "pattern": "^https?://raw\\.githubusercontent\\.com"
+            },
+            {
+              "pattern": "^https?://satteri\\.bruits\\.org"
+            },
+            {
+              "pattern": "^https?://learn\\.microsoft\\.com"
+            },
+            {
+              "pattern": "^https?://github\\.com"
+            },
+            {
+              "pattern": "^https?://varde\\.variant\\.dev"
+            },
+            {
+              "pattern": "^https?://bun\\.com"
+            },
+            {
+              "pattern": "^https?://zed\\.dev"
+            }
+          ],
+        },
+        "copy_path": {
+          "default": "allow",
+        },
+        "terminal": {
+          "default": "allow",
+          "always_allow": [
+            {
+              "pattern": "^ls\\b"
+            },
+            {
+              "pattern": "^grep\\b"
+            },
+            {
+              "pattern": "^cat\\s"
+            },
+            {
+              "pattern": "^sed\\b"
+            },
+            {
+              "pattern": "^bun\\s+(test|run|build)"
+            },
+            {
+              "pattern": "^npm\\s+(test|run|build)"
+            },
+            {
+              "pattern": "^vp\\s+(test|run|build|check)"
+            },
+            {
+              "pattern": "^head\\b"
+            },
+            {
+              "pattern": "^tail\\b"
+            },
+            {
+              "pattern": "^echo\\b"
+            },
+            {
+              "pattern": "^npx\\s+tsc(\\s|$)"
+            },
+            {
+              "pattern": "^cat\\s+packages/css/dist/styles\\.css(\\s|$)"
+            },
+            {
+              "pattern": "^wc\\b"
+            },
+            {
+              "pattern": "^sort\\b"
+            },
+            {
+              "pattern": "^find\\s+dist/docs(\\s|$)"
+            },
+            {
+              "pattern": "^uniq\\b"
+            },
+            {
+              "pattern": "^bunx\\b"
+            },
+            {
+              "pattern": "^bun\\s+check(\\s|$)"
+            },
+            { "pattern": "^git\\s+(status|log|diff|show|branch|rev-parse|ls-files|blame|stash\\s+list|remote\\s+-v|tag\\s+-l)" },
+            { "pattern": "^git\\s+reflog" }
+          ],
+          "always_confirm": [
+            { "pattern": "^git\\s+branch\\s+(-[dD]|--delete)(\\s|$)" },
+            { "pattern": "^git\\s+(reset|clean|checkout|restore|revert)" },
+            { "pattern": "git\\s+push\\s+.*(--force|-f)" },
+            { "pattern": "git\\s+stash\\s+(drop|clear)" }
+          ],
+          "always_deny": [
+            { "pattern": "rm\\s+-rf\\s+(/|~)" },
+            { "pattern": "sudo\\s+rm" }
+          ],
+
+        },
+      },
+    },
+    "favorite_models": [
+      {
+        "provider": "copilot_chat",
+        "model": "claude-opus-4.6",
+        "enable_thinking": true,
+        "effort": "medium"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/deepseek-v4-pro",
+        "enable_thinking": true,
+        "effort": "high"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/deepseek-v4-flash",
+        "enable_thinking": true,
+        "effort": "max"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/qwen3.7-plus",
+        "enable_thinking": false
+      },
+      {
+        "provider": "opencode",
+        "model": "go/kimi-k2.7-code",
+        "enable_thinking": false
+      },
+      {
+        "provider": "opencode",
+        "model": "go/claude-haiku-5-5",
+        "enable_thinking": true,
+        "effort": "high"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/glm-5.3",
+        "enable_thinking": true,
+        "effort": "high"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/gemini-4-argon-contributor",
+        "enable_thinking": true,
+        "effort": "medium"
+      },
+      {
+        "provider": "opencode",
+        "model": "go/kimi-k3.1-pro",
+        "enable_thinking": true,
+        "effort": "high"
+      }
+    ],
+    "commit_message_model": {
+      "provider": "opencode",
+      "model": "go/deepseek-v4-pro",
+    },
+    "dock": "left",
+    "default_width": 840,
+    "enable_feedback": false,
+    "default_model": {
+      "effort": "high",
+      "enable_thinking": true,
+      "provider": "opencode",
+      "model": "go/kimi-k3.1-pro",
+    },
+    "default_profile": "write",
+    "model_parameters": [],
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+    "biome": {
+      "settings": {
+        "require_config_file": true,
+      },
+    },
+  },
+  "languages": {
+    "Astro": { "formatter": { "language_server": { "name": "biome" } } },
+    "CSS": { "formatter": { "language_server": { "name": "biome" } } },
+    "HTML": { "formatter": { "language_server": { "name": "biome" } } },
+    "JSON": { "formatter": { "language_server": { "name": "biome" } } },
+    "JSONC": { "formatter": { "language_server": { "name": "biome" } } },
+    "JSDoc": { "formatter": { "language_server": { "name": "biome" } } },
+    "JavaScript": { "formatter": { "language_server": { "name": "biome" } } },
+    "TSX": {
+      "language_servers": [
+          "typescript-ls",
+          "!vtsls",
+          "!typescript-language-server",
+      ],
+      "formatter": { "language_server": { "name": "biome" } } },
+    "TypeScript": {
+      "language_servers": [
+          "typescript-ls",
+          "!vtsls",
+          "!typescript-language-server",
+      ],
+      "formatter": { "language_server": { "name": "biome" } } }
+  },
+  "scrollbar": {
+    "show": "never",
+  },
+  "indent_guides": {
+    "enabled": true,
+    "active_line_width": 2,
+    "line_width": 1,
+    // "coloring": "indent_aware"
+    // "background_coloring": "indent_aware"
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+    },
+  },
+  "terminal": {
+    "shell": "system",
+    "dock": "left",
+  },
+  "jupyter": {
+    "kernel_selections": {
+      "typescript": "deno",
+      "javascript": "deno",
+    },
+  },
+  "tabs": {
+    "git_status": false,
+    "file_icons": true,
+  },
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.DS_Store",
+    "**/.settings",
+    "**/.vscode",
+    "**/node_modules",
+    "**/build",
+    "**/.next",
+    "**/dist",
+  ],
+}

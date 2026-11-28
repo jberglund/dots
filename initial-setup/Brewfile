@@ -1,0 +1,32 @@
+# Edit freely. Comment out what you don't want.
+
+# Shell
+brew "fish"       # login shell (step 7 sets it)
+brew "zoxide"     # smarter cd, initialised in config.fish
+
+# CLI tools
+brew "stow"       # symlinks the dotfiles (../link.sh)
+brew "gitleaks"   # pre-commit secret scan
+brew "gh"         # GitHub CLI
+brew "jq"
+brew "htop"
+brew "fzf"
+brew "ripgrep"
+brew "lazygit"
+brew "neovim"
+brew "dockutil"   # scripts the Dock (step 5)
+brew "fnm"
+brew "bun"
+brew "mise"
+brew "1password-cli"
+
+# Fonts
+cask "font-hack-nerd-font"
+
+# Apps
+cask "zed"
+cask "1password"
+cask "tailscale-app"
+cask "raycast"
+cask "orbstack"   # lightweight Docker + Linux VMs for the homelab
+

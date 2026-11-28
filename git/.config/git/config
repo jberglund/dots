@@ -1,0 +1,13 @@
+[user]
+	name = Jacob Berglund
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[http]
+	postBuffer = 157286400
+
+# Machine-specific settings (email, signing key, work overrides).
+# Lives next to this file as ~/.config/git/config.local and is never committed.
+[include]
+	path = config.local

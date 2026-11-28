@@ -1,0 +1,40 @@
+# Deny by default. Allow only intentionally managed files below.
+*
+# Re-include directories so the file allowlist below can reach into them.
+!*/
+
+!/.gitignore
+!/.stowrc
+!/README.md
+!/link.sh
+!/.githooks/pre-commit
+
+!/initial-setup/*.sh
+!/initial-setup/Brewfile
+
+# Stow packages: <package>/<path relative to $HOME>
+!/fish/.config/fish/config.fish
+!/fish/.config/fish/conf.d/fnm.fish
+!/fish/.config/fish/conf.d/vite-plus.fish
+!/fish/.config/fish/functions/fish_prompt.fish
+
+!/gh/.config/gh/config.yml
+
+!/git/.config/git/config
+!/git/.config/git/ignore
+
+!/rex/.config/rex/init.lua
+
+!/zed/.config/zed/settings.json
+!/zed/.config/zed/keymap.json
+!/zed/.config/zed/tasks.json
+
+# Local overrides and credentials are never part of this repository.
+*.local
+*.local.*
+*.secret
+*.secret.*
+.env
+.env.*
+!.env.example
+.DS_Store

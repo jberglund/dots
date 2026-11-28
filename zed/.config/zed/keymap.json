@@ -1,0 +1,115 @@
+// lazyvim keymaps https://gist.github.com/oca159/0b480ed6555056418905b6e59af33674
+// https://www.youtube.com/watch?v=oBg0TKCmwTU
+[
+  {
+    "context": "Editor && vim_mode == normal && vim_operator == none && !VimWaiting",
+    "bindings": {
+      "space e": "editor::Hover",
+      "space space": "file_finder::Toggle",
+      "space g": "git_panel::ToggleFocus",
+      "space t": "workspace::ToggleBottomDock",
+      "space p": "project_panel::ToggleFocus",
+      "space f s": "project_symbols::Toggle",
+      "space f f": "workspace::NewSearch",
+      "space c r": "editor::Rename",
+      "space a a": "agent::ToggleFocus",
+      // "space a n": "agent::NewTextThread",
+      "space a i": "assistant::InlineAssist",
+      "space t t": "terminal_panel::ToggleFocus",
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem",
+    },
+  },
+  // {
+  //   "context": "Workspace",
+  //   "bindings": {
+  //     "space t t": "terminal_panel::ToggleFocus"
+  //   }
+  // },
+  {
+    "context": "Dock || Terminal || GitPanel || ProjectPanel",
+    "bindings": {
+      "escape escape": "workspace::CloseActiveDock",
+    },
+  },
+  {
+    "context": "Dock || Terminal || Editor || GitPanel || ProjectPanel && not_editing",
+    "bindings": {
+      // Window's motions
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-j": "workspace::ActivatePaneDown",
+    },
+  },
+  // File panel (netrw)
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "a": "project_panel::NewFile",
+      "A": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Delete",
+      "x": "project_panel::Cut",
+      "c": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      // Close project panel as project file panel on the right
+      "q": "workspace::CloseActiveDock",
+      "space e": "workspace::CloseActiveDock",
+      ":": "command_palette::Toggle",
+      "%": "project_panel::NewFile",
+      "/": "project_panel::NewSearchInDirectory",
+      "enter": "project_panel::OpenPermanent",
+      //"escape": "workspace::CloseActiveDock",
+      "h": "project_panel::CollapseSelectedEntry",
+      "j": "menu::SelectNext",
+      "k": "menu::SelectPrevious",
+      "l": "project_panel::ExpandSelectedEntry",
+      "o": "project_panel::OpenPermanent",
+      "shift-d": "project_panel::Delete",
+      "shift-r": "project_panel::Rename",
+      "t": "project_panel::OpenPermanent",
+      "v": "project_panel::OpenPermanent",
+      "shift-g": "menu::SelectLast",
+      "g g": "menu::SelectFirst",
+      "-": "project_panel::SelectParent",
+      "ctrl-6": "pane::AlternateFile",
+    },
+  },
+  {
+    "context": "(Editor && (edit_prediction && (showing_completions || in_leading_whitespace)))",
+    "bindings": {
+      "ctrl-alt-tab": "editor::AcceptEditPrediction",
+    },
+  },
+  {
+    "context": "(VimControl && !menu)",
+    "bindings": {
+      "space g": "editor::OpenExcerpts",
+    },
+  },
+  {
+    "context": "Editor && edit_prediction && (showing_completions || in_leading_whitespace)",
+    "bindings": {
+      "alt-cmd-tab": "editor::AcceptEditPrediction"
+    }
+  },
+  {
+    "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+    "bindings": {
+      "alt-enter": "editor::AcceptEditPrediction"
+    }
+  },
+  {
+    "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+    "unbind": {
+      "tab": "editor::AcceptEditPrediction"
+    }
+  },
+  {
+    "context": "Editor && edit_prediction",
+    "unbind": {
+      "alt-tab": "editor::AcceptEditPrediction"
+    }
+  }
+]
