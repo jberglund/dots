@@ -11,14 +11,14 @@ brew "gh"         # GitHub CLI
 brew "jq"
 brew "htop"
 brew "fzf"
+brew "gum"        # prompts in initial-setup (falls back to plain bash without it)
 brew "ripgrep"
 brew "lazygit"
-brew "neovim"
 brew "dockutil"   # scripts the Dock (step 5)
 brew "fnm"
-brew "bun"
 brew "mise"
-brew "1password-cli"
+# Bun is installed by step 2 with its own installer, not from here.
+cask "1password-cli"  # ships as a cask, not a formula
 
 # Fonts
 cask "font-hack-nerd-font"

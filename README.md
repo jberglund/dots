@@ -29,7 +29,7 @@ From the repository root, link all managed files:
 ./link.sh
 ```
 
-The script refuses to run without Stow. Existing regular files must be backed up before the first installation because Stow will not silently overwrite them.
+The script refuses to run without Stow. Stow won't overwrite files it doesn't own, so `link.sh` first moves any existing file at a managed path to `~/.dotfiles-backup/<timestamp>/` and prints what it moved.
 
 To link or relink only selected packages:
 
@@ -48,9 +48,19 @@ To remove a package's links: `stow -D <package>`. To preview without changing an
 
 ## New machine
 
-`initial-setup/` holds the macOS bootstrap scripts (not a Stow package). Run `initial-setup/setup.sh` to list steps. Step 2 installs Homebrew and the Brewfile; step 7 enables the pre-commit hook, runs `./link.sh`, and makes fish the login shell.
+A new Mac has no git until the Xcode Command Line Tools are installed. Install them (a dialog opens; wait for it to finish), then clone and run the bootstrap:
 
-Git identity is per machine. After linking, create `~/.config/git/config.local`:
+```sh
+xcode-select --install
+git clone https://github.com/jberglund/dots.git ~/dots
+~/dots/initial-setup/setup.sh
+```
+
+`initial-setup/` holds the macOS bootstrap scripts (not a Stow package). `setup.sh` lets you pick steps from a checklist, or you can pass step numbers (`setup.sh 2 7`, `setup.sh all`, `setup.sh --list`). Step 2 installs Homebrew, the Brewfile, and Bun (with Bun's own installer); step 7 enables the pre-commit hook, runs `./link.sh`, makes fish the login shell, and asks for your git email.
+
+The prompts use [gum](https://github.com/charmbracelet/gum) when it is installed (the Brewfile includes it) and fall back to plain bash prompts on a fresh Mac, so the first run works before Homebrew exists. The shared prompt helpers live in `initial-setup/lib.sh`.
+
+Git identity is per machine. Step 7 offers to write it; otherwise, after linking, create `~/.config/git/config.local`:
 
 ```ini
 [user]

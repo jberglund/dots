@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 # Homelab server settings. FileVault stays off so the Mac boots by itself.
-# Optional: NEW_HOSTNAME=homelab ./06-homelab.sh
+# Asks for a hostname (leave empty to keep the current one),
+# or pass it: NEW_HOSTNAME=homelab ./06-homelab.sh
 set -uo pipefail
+cd "$(dirname "$0")" || exit 1
+source ./lib.sh
 
-echo "Power: never sleep, restart after power failure, wake on LAN..."
+if [[ -z "${NEW_HOSTNAME+x}" ]]; then
+  NEW_HOSTNAME=$(ui_input "New hostname (empty keeps $(scutil --get ComputerName 2>/dev/null))" "homelab")
+fi
+
+ui_info "Power: never sleep, restart after power failure, wake on LAN..."
 sudo pmset -a sleep 0          # system never sleeps
 sudo pmset -a disksleep 0
 sudo pmset -a displaysleep 10  # screen can still turn off
@@ -12,15 +19,15 @@ sudo pmset -a womp 1           # wake on network access
 sudo pmset -a powernap 0
 
 if [[ -n "${NEW_HOSTNAME:-}" ]]; then
-  echo "Setting hostname to $NEW_HOSTNAME..."
+  ui_info "Setting hostname to $NEW_HOSTNAME..."
   sudo scutil --set ComputerName "$NEW_HOSTNAME"
   sudo scutil --set HostName "$NEW_HOSTNAME"
   sudo scutil --set LocalHostName "$NEW_HOSTNAME"
 fi
 
-echo "Enabling SSH (Remote Login)..."
+ui_info "Enabling SSH (Remote Login)..."
 if ! sudo systemsetup -setremotelogin on; then
-  echo "Failed. Give Terminal 'Full Disk Access' (System Settings > Privacy & Security), then re-run."
+  ui_warn "Failed. Give Terminal 'Full Disk Access' (System Settings > Privacy & Security), then re-run."
   echo "Or turn it on by hand: System Settings > General > Sharing > Remote Login."
 fi
 

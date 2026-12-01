@@ -1,6 +1,9 @@
 # Homebrew first, so everything below can find brew-installed tools
-if test -x /opt/homebrew/bin/brew
-    /opt/homebrew/bin/brew shellenv fish | source
+for brew in /opt/homebrew/bin/brew /usr/local/bin/brew # Apple Silicon, Intel
+    if test -x $brew
+        $brew shellenv fish | source
+        break
+    end
 end
 
 if status is-interactive
@@ -25,6 +28,10 @@ end
 
 set -gx EDITOR zed
 set -gx VISUAL zed
+
+if type -q mise
+    mise activate fish | source
+end
 
 set --export BUN_INSTALL "$HOME/.bun"
 fish_add_path --global "$BUN_INSTALL/bin"
